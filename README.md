@@ -25,6 +25,10 @@ BELLE reframes TTS as **Bayesian inference** rather than deterministic regressio
 
 ![BELLE architecture](Figures/belle.png)
 
+**Streaming (BELLE-stream):** text and mel-spectrogram chunks are interleaved as the input of the AR model, and each frame is sampled with the same Sampling Module as BELLE.
+
+![BELLE-stream](Figures/belle_stream.png)
+
 **Key contributions (summary):**
 - Bayesian evidential learning for continuous AR TTS with uncertainty modeling.
 - One‑to‑many training with multiple teachers to improve robustness.
