@@ -19,7 +19,9 @@ This codebase provides training, data preparation, and evaluation pipelines for 
 ---
 
 ## 🧠 Model Overview
-BELLE reframes TTS as **Bayesian inference** rather than deterministic regression. It models acoustic targets with a **Normal‑Inverse‑Gamma** distribution to capture data‑dependent aleatoric uncertainty **without increasing parameters or inference latency**. To learn reliable variance from single‑reference datasets, BELLE introduces a **one‑to‑many training strategy** that leverages synthetic samples as a statistical support set. The framework naturally supports **high‑quality streaming generation**.
+Text-to-speech is a *one-to-many* problem: one text can be spoken in many valid ways, so its realizations form a distribution whose spread depends on the input. BELLE is a continuous-valued autoregressive TTS model that places a Bayesian prior, a **Normal-Inverse-Gamma** distribution, over the mean and variance of each mel-spectrogram frame and predicts this prior from the input, while keeping the architecture and single-pass sampling of MELLE.
+
+Estimating this variance requires several recordings of each text, whereas standard TTS corpora provide one. BELLE is therefore trained with a **one-to-many training strategy** on two parallel-speech corpora: **ParallelVox**, assembled from real human recordings, and **LS+6TTS**, which adds speech from six pre-trained TTS teachers to LibriSpeech (LS). **BELLE-stream** uses the same Sampling Module for chunk-wise streaming generation.
 
 **Architecture at a glance:**
 
@@ -29,10 +31,11 @@ BELLE reframes TTS as **Bayesian inference** rather than deterministic regressio
 
 ![BELLE-stream](Figures/belle_stream.png)
 
-**Key contributions (summary):**
-- Bayesian evidential learning for continuous AR TTS with uncertainty modeling.
-- One‑to‑many training with multiple teachers to improve robustness.
-- Strong results with smaller data scale and streaming capability.
+**Key findings (summary):**
+- Trained on these corpora, BELLE outperforms MELLE under the same training conditions and is competitive with larger TTS systems on the objective metrics of LibriSpeech test-clean.
+- The variance predicted by BELLE changes with the input and follows the variation across repeated human readings of a sentence.
+- At the same data volume, synthetic parallel speech performs comparably to real parallel speech and is far easier to scale.
+- BELLE-stream supports streaming generation with the same evidential sampling as BELLE.
 
 ---
 
